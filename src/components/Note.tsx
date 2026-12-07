@@ -1,0 +1,130 @@
+import { useRef, useState } from "react";
+import Draggable from "react-draggable";
+import cogwheel from "../assets/cogwheel.svg";
+import lines from "../assets/lines.png";
+
+interface Position {
+    x: number,
+    y: number
+}
+
+interface Size {
+    width: number,
+    height: number
+}
+
+interface NoteProps {
+    thisNote: any,
+    textContent: string,
+    notePos: Position,
+    noteSize: Size
+    onColorChange: any,
+    onNoteContentChange: any,
+    onPosChange: any,
+    onSizeChange: any,
+    onXClick: any
+}
+
+export default function Note({ thisNote, textContent, notePos, noteSize, onColorChange, onNoteContentChange, onPosChange, onSizeChange, onXClick }: NoteProps) {
+    const base = "flex flex-col w-fit h-fit";
+    const headerBase = "flex justify-between w-auto h-8 px-1 py-0.5";
+    const cursorGrab = "cursor-grab active:cursor-grabbing";
+    const textareaBase = `p-2`;
+    const colorPresets = [
+        { key: "yellow", classes: "bg-yellow-200", shadow: "shadow-yellow-400" },
+        { key: "gray", classes: "bg-gray-300", shadow: "shadow-gray-400" },
+        { key: "purple", classes: "bg-purple-300", shadow: "shadow-purple-400" },
+        { key: "green", classes: "bg-lime-300", shadow: "shadow-green-400" },
+        { key: "blue", classes: "bg-blue-300", shadow: "shadow-blue-400" },
+        { key: "brown", classes: "bg-taupe-500", shadow: "shadow-taupe-400" },
+        { key: "rose", classes: "bg-rose-300", shadow: "shadow-rose-400" },
+        { key: "mauve", classes: "bg-mauve-400", shadow: "shadow-mauve-400" }
+    ]
+
+    const [colorMenuShown, setColorMenuShown] = useState(false);
+
+    // For react-draggable
+    const noteRef = useRef<HTMLDivElement>(null);
+
+    // Look through presets and if thisNote's color matches key in colorPresets, return only that preset
+    const [activePreset, setActivePreset] = useState(colorPresets.find(p => p.key === thisNote.color) ?? colorPresets[0]); // <- If cant find a match, return first preset
+
+    const [draggablePos, setDraggablePos] = useState(notePos);
+    const [isDragging, setIsDragging] = useState(false);
+
+    const handleColorChange = (color: string) => {
+        console.log(`Attempting to change color to ${color}...`);
+        setActivePreset(colorPresets.find(p => p.key === color) ?? colorPresets[0]);
+    }
+
+    return (
+        <Draggable
+            nodeRef={noteRef}
+            handle=".note-handle"
+            onStop={(e, data) => { 
+                const noteWidth = noteRef.current?.offsetWidth ?? 0;
+                const noteHeight = noteRef.current?.offsetHeight ?? 0;
+
+                const maxX = Math.max(0, window.innerWidth - noteWidth);
+                const maxY = Math.max(0, window.innerHeight - noteHeight);
+
+                const nextX = Math.min(maxX, Math.max(0, data.x));
+                const nextY = Math.min(maxY, Math.max(0, data.y));
+
+                setDraggablePos({ x: nextX, y: nextY });
+                onPosChange(nextX, nextY); 
+                console.log(`${e.target} had position changed.`); 
+                setIsDragging(false); 
+            }}
+            onStart={() => setIsDragging(true)}
+            // defaultPosition={notePos}    
+            position={draggablePos}
+        >
+            <div className={`absolute`} ref={noteRef}>
+                {/* Preset display */}
+                <div className={`bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right] ${colorMenuShown ? "right-full" : "right-0 "}`}>
+                    {colorPresets.map((preset) => (
+                        // Color options
+                        <div
+                            key={preset.key}
+                            className={`w-5 h-5 ${preset.classes} border border-black/15 shadow-lg cursor-pointer hover:ring-2 hover:ring-zinc-700 hover:ring-offset-2`}
+                            onClick={() => {
+                                handleColorChange(preset.key); // Will need merging with onColorChange()
+                                onColorChange(preset.key)
+                            }}
+                        ></div>
+
+                    ))}
+                    {/* Vertical pill bar */}
+                    {/* <div className={`${activePreset.classes} w-2 h-[90%] m-auto border border-zinc-500 rounded-lg transition-colors`}></div> */}
+                </div>
+
+                {/* Note */}
+                <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-[transform: scale] duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
+                    <header className={`note-handle ${headerBase} bg-zinc-800 border-b border-b-zinc-600 rounded-t-lg ${cursorGrab}`}>
+                        <img src={cogwheel} className="w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate]" draggable="false" onClick={() => setColorMenuShown(!colorMenuShown)} />
+                        <img src={lines} className="w-7 h-5 invert-60 pointer-none" draggable="false" />
+                        <span className="text-zinc-200 text-xl leading-6 cursor-pointer" onClick={onXClick}>x</span>
+                    </header>
+
+                    <textarea
+                        style={{ width: `${noteSize.width}px`, height: `${noteSize.height}px` }}
+                        className={`${textareaBase} ${activePreset.classes} resize min-w-28 min-h-27 rounded-b-lg focus:outline-0 transition-colors`}
+                        onMouseUp={(e) => {
+                            const target = e.currentTarget;
+                            if (target.offsetWidth !== noteSize.width || target.offsetHeight !== noteSize.height) {
+                                onSizeChange(target.offsetWidth, target.offsetHeight);
+                            }
+                        }}
+                        onChange={(e) => {
+                            let textValue = e.target.value;
+                            onNoteContentChange(textValue);
+                        }}
+                        placeholder="Your note..."
+                        defaultValue={textContent}
+                    ></textarea>
+                </div>
+            </div>
+        </Draggable>
+    )
+}

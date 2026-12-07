@@ -1,0 +1,54 @@
+[
+  {
+    "id": "db2bf530-92ba-4fff-8200-f259f18cf23b",
+    "noteContent": "lorem ipsum dolor sit amet",
+    "color": "purple",
+    "position": {
+      "x": 456,
+      "y": 71
+    },
+    "size": {
+      "width": 180,
+      "height": 120
+    }
+  },
+  {
+    "id": "a4907e8e-8785-4f98-a1fd-0960abec7c5d",
+    "noteContent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "color": "yellow",
+    "position": {
+      "x": 439,
+      "y": 341
+    },
+    "size": {
+      "width": 150,
+      "height": 100
+    }
+  },
+  {
+    "id": "915ea9b3-026e-4a2d-8747-bb89185aac54",
+    "noteContent": "",
+    "color": "green",
+    "position": {
+      "x": 104,
+      "y": 307
+    },
+    "size": {
+      "width": 228,
+      "height": 158
+    }
+  },
+  {
+    "id": "f1866202-7596-4941-9631-b77b6f924845",
+    "noteContent": "",
+    "color": "gray",
+    "position": {
+      "x": 107,
+      "y": 69
+    },
+    "size": {
+      "width": 200,
+      "height": 100
+    }
+  }
+]
