@@ -1,7 +1,12 @@
 use std::{fs, path::PathBuf};
 use serde::{Deserialize, Serialize};
+use tauri::menu::MenuBuilder;
 use uuid::Uuid;
 use tauri::{AppHandle, Manager};
+use tauri::{
+    menu::{Menu, MenuItem},
+    tray::TrayIconBuilder,
+};
 
 #[derive(Serialize, Deserialize, Debug)]
 #[serde(rename_all = "camelCase")]
@@ -114,10 +119,82 @@ fn handle_note_save(app: AppHandle, note_arr: Vec<Note>) -> Result<Vec<Note>, St
     Ok(note_arr)
 }
 
+// Setup for fullscreen toggle
+pub fn toggle_fullscreen(app: &AppHandle) {
+    if let Some(win) = app.get_webview_window("main") {
+        if win.is_visible().unwrap_or(false) { // <- IMPORTANT - only when window visible
+            let fs = win.is_fullscreen().unwrap_or(false);
+            win.set_fullscreen(!fs).ok();
+        }
+    }
+}
+
+// Setup for tray menu
+pub fn handle_menu(app: &AppHandle, id: &str) {
+    match id {
+        "fullscreen" => toggle_fullscreen(app),   // if you keep F11 in the menu too
+        "quit" => app.exit(0),
+        _ => {}
+    }
+}
+
+pub fn toggle_window(app: &AppHandle) {
+    if let Some(win) = app.get_webview_window("main") {
+        if win.is_visible().unwrap_or(false) {
+            let _ = win.hide();
+        } else {
+            let _ = win.show();
+            let _ = win.set_focus();
+        }
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
 
-    tauri::Builder::default()
+    #[allow(unused_mut)]
+        let mut builder = tauri::Builder::default();
+
+        #[cfg(desktop)]
+        {
+            use tauri_plugin_global_shortcut::{Code, Modifiers, Shortcut, ShortcutState};
+
+            let fullscreen_sc = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyF);
+            let show_hide_sc = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyN);
+
+            builder = builder.plugin(
+                tauri_plugin_global_shortcut::Builder::new()
+                    .with_shortcuts(["ctrl+alt+f", "ctrl+alt+n"])
+                    .expect("failed to register global shortcuts")
+                    .with_handler(move |app, shortcut, event| {
+                        if event.state() != ShortcutState::Pressed {
+                            return;
+                        }
+                        if shortcut == &fullscreen_sc {
+                            toggle_fullscreen(app);
+                        } else if shortcut == &show_hide_sc {
+                            toggle_window(app);
+                        }
+                    })
+                    .build(),
+            );
+        }
+
+        builder
+            .setup(|app| {
+                // Keep tray setup here; do not call app.handle().plugin(...) for global-shortcut
+                let menu = MenuBuilder::new(app)
+                    .item(&MenuItem::with_id(app, "fullscreen", "Fullscreen mode", true, None::<&str>)?)
+                    .item(&MenuItem::with_id(app, "quit", "Quit", true, Some("CmdOrCtrl+Q"))?)
+                    .build()?;
+                let _tray = TrayIconBuilder::new()
+                    .icon(app.default_window_icon().unwrap().clone())
+                    .menu(&menu)
+                    .on_menu_event(|app, event| handle_menu(app, event.id().as_ref()))
+                    .build(app)?;
+
+                Ok(())
+        })
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             handle_note_remove, handle_note_add, handle_note_save, load_notes
