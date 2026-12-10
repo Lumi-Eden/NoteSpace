@@ -4,7 +4,7 @@ use tauri::menu::MenuBuilder;
 use uuid::Uuid;
 use tauri::{AppHandle, Emitter, Manager};
 use tauri::{
-    menu::{Menu, MenuItem},
+    menu::{MenuItem},
     tray::TrayIconBuilder,
 };
 

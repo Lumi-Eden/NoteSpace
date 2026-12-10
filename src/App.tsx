@@ -145,6 +145,7 @@ function App() {
 
       <SettingsMenu
         isSettingsOpen={isSettingsOpen}
+        onSettingsClose={() => setIsSettingsOpen(false)}
       />
 
       {/* Notes*/}
@@ -164,14 +165,17 @@ function App() {
         </div>
       )}
 
-      {/* Add note button */}
-      <button 
-        type="button" 
-        className="fixed w-8 h-8 right-4 bottom-4 bg-zinc-300 rounded-full cursor-pointer hover:bg-zinc-400"
-        onClick={() => handleNoteAdd()}
-      >
-        +
-      </button>
+      {/* Add note button - disappears with settings */}
+      {!isSettingsOpen &&
+        <button 
+          type="button" 
+          className="fixed w-8 h-8 right-4 bottom-4 bg-zinc-300 rounded-full cursor-pointer hover:bg-zinc-400"
+          onClick={() => handleNoteAdd()}
+        >
+          +
+        </button>
+      }
+      
     </main>
   );
 }
