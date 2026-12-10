@@ -141,6 +141,7 @@ pub fn toggle_window(app: &AppHandle) {
 }
 
 pub fn toggle_settings(app: &AppHandle, is_settings_open: bool) {
+    // .emit() can be used for sending data over to the frontend
     app.emit("toggle-settings", is_settings_open).unwrap(); // Sets state to payload, currently always to true
 }
 

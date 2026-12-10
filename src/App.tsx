@@ -32,27 +32,36 @@ function App() {
   // Settings menu toggle
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
+  // Listener for setting toggle
   useEffect(() => {
-    let unlisten: (() => void) | undefined
+    // Will hold Tauri's cleanup function once listen() finishes registering
+    let unlisten: (() => void) | undefined;
+    // Tracks whether this effect instance is still mounted
     let active = true;
 
+    // Listen to the "toggle-settings" event emitted from Rust
     listen<boolean>("toggle-settings", (e) => {
+      // Only update React state if this component instance is still mounted
       if (active) {
         setIsSettingsOpen(e.payload);
       }
     }).then((fn) => {
+      // "fn" - Tauri's unlisten function that detaches this listener
       if (active) {
         unlisten = fn;
       } else {
+        // Already unmounted while listen() was still setting up: detach immediately
         fn();
       }
     });
 
+    // Runs when the component unmounts (or re-runs in React Strict Mode)
     return () => {
       active = false;
+      // Detach the listener if it already finished registering (`?.` skips if undefined)
       unlisten?.();
-    }
-  }, [])
+    };
+  }, []);
 
   // State containing notes
   const [notes, setNotes] = useState<Note[]>([]);
