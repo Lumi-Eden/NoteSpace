@@ -2,7 +2,7 @@ use std::{fs, path::PathBuf};
 use serde::{Deserialize, Serialize};
 use tauri::menu::MenuBuilder;
 use uuid::Uuid;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 use tauri::{
     menu::{Menu, MenuItem},
     tray::TrayIconBuilder,
@@ -129,15 +129,6 @@ pub fn toggle_fullscreen(app: &AppHandle) {
     }
 }
 
-// Setup for tray menu
-pub fn handle_menu(app: &AppHandle, id: &str) {
-    match id {
-        "fullscreen" => toggle_fullscreen(app),   // if you keep F11 in the menu too
-        "quit" => app.exit(0),
-        _ => {}
-    }
-}
-
 pub fn toggle_window(app: &AppHandle) {
     if let Some(win) = app.get_webview_window("main") {
         if win.is_visible().unwrap_or(false) {
@@ -146,6 +137,20 @@ pub fn toggle_window(app: &AppHandle) {
             let _ = win.show();
             let _ = win.set_focus();
         }
+    }
+}
+
+pub fn toggle_settings(app: &AppHandle, is_settings_open: bool) {
+    app.emit("toggle-settings", is_settings_open).unwrap(); // Sets state to payload, currently always to true
+}
+
+// Setup for tray menu - handler for each option
+pub fn handle_menu(app: &AppHandle, id: &str) {
+    match id {
+        "fullscreen" => toggle_fullscreen(app),
+        "settings" => toggle_settings(app, true), // Here the content of the payload is set
+        "quit" => app.exit(0),
+        _ => {}
     }
 }
 
@@ -182,9 +187,10 @@ pub fn run() {
 
         builder
             .setup(|app| {
-                // Keep tray setup here; do not call app.handle().plugin(...) for global-shortcut
+                // Keep tray setup here
                 let menu = MenuBuilder::new(app)
                     .item(&MenuItem::with_id(app, "fullscreen", "Fullscreen mode", true, None::<&str>)?)
+                    .item(&MenuItem::with_id(app, "settings", "Settings", true, None::<&str>)?)
                     .item(&MenuItem::with_id(app, "quit", "Quit", true, Some("CmdOrCtrl+Q"))?)
                     .build()?;
                 let _tray = TrayIconBuilder::new()
@@ -192,7 +198,6 @@ pub fn run() {
                     .menu(&menu)
                     .on_menu_event(|app, event| handle_menu(app, event.id().as_ref()))
                     .build(app)?;
-
                 Ok(())
         })
         .plugin(tauri_plugin_opener::init())

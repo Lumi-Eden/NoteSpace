@@ -3,6 +3,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { useState, useEffect } from "react";
 
 import Note from "./components/Note";
+import { listen } from "@tauri-apps/api/event";
+import SettingsMenu from "./components/SettingsMenu";
 // import notes from "./data/notes.json";
 
 interface Position {
@@ -27,6 +29,32 @@ const saveTimers: Record<string, ReturnType<typeof setTimeout>> = {};
 
 function App() {
 
+  // Settings menu toggle
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  useEffect(() => {
+    let unlisten: (() => void) | undefined
+    let active = true;
+
+    listen<boolean>("toggle-settings", (e) => {
+      if (active) {
+        setIsSettingsOpen(e.payload);
+      }
+    }).then((fn) => {
+      if (active) {
+        unlisten = fn;
+      } else {
+        fn();
+      }
+    });
+
+    return () => {
+      active = false;
+      unlisten?.();
+    }
+  }, [])
+
+  // State containing notes
   const [notes, setNotes] = useState<Note[]>([]);
   
   useEffect(() => {
@@ -105,6 +133,11 @@ function App() {
 
   return (
     <main className="bg-zinc-900 w-screen h-screen overflow-hidden">
+
+      <SettingsMenu
+        isSettingsOpen={isSettingsOpen}
+      />
+
       {/* Notes*/}
       {notes.map(note =>
         <div key={note.id}>
