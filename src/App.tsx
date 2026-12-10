@@ -141,7 +141,7 @@ function App() {
   }
 
   return (
-    <main className="bg-zinc-900 w-screen h-screen overflow-hidden">
+    <main className="bg-zinc-900/50 w-screen h-screen overflow-hidden">
 
       <SettingsMenu
         isSettingsOpen={isSettingsOpen}
