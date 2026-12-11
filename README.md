@@ -10,9 +10,9 @@
 | ✔️ | Edit note content, color presets, and size |
 | ✔️ | Drag and move notes around the canvas |
 | ✔️ | Save and load notes locally |
-| ❌ | Fullscreen mode |
-| ❌ | Transparent background / overlay effect |
-| ❌ | System tray integration |
+| ✔️ | Fullscreen mode |
+| ✔️ | Transparent background / overlay effect |
+| ✔️ | System tray integration |
 | ❌ | Global keyboard shortcut to show/hide |
 
 ## Note Data Storage
