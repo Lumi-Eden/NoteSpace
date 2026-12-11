@@ -25,6 +25,8 @@ interface NoteProps {
     onXClick: any
 }
 
+let topZ = 1; // Grows forever - works for now but should store order instead
+
 export default function Note({ thisNote, textContent, notePos, noteSize, onColorChange, onNoteContentChange, onPosChange, onSizeChange, onXClick }: NoteProps) {
     const base = "flex flex-col w-fit h-fit";
     const headerBase = "flex justify-between w-auto h-8 px-1 py-0.5";
@@ -52,6 +54,9 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
     const [draggablePos, setDraggablePos] = useState(notePos);
     const [isDragging, setIsDragging] = useState(false);
 
+    const [zIndex, setZIndex] = useState(0);
+    const bringToFront = () => setZIndex(++topZ);
+
     const handleColorChange = (color: string) => {
         console.log(`Attempting to change color to ${color}...`);
         setActivePreset(colorPresets.find(p => p.key === color) ?? colorPresets[0]);
@@ -76,11 +81,14 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                 console.log(`${e.target} had position changed.`); 
                 setIsDragging(false); 
             }}
-            onStart={() => setIsDragging(true)}
+            onStart={() => {
+                setIsDragging(true);
+                bringToFront()
+            }}
             // defaultPosition={notePos}    
             position={draggablePos}
         >
-            <div className={`absolute`} ref={noteRef}>
+            <div className="absolute" style={{ zIndex }} ref={noteRef}>
                 {/* Preset display */}
                 <div className={`bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right] ${colorMenuShown ? "right-full" : "right-0 "}`}>
                     {colorPresets.map((preset) => (
