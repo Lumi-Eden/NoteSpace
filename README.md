@@ -22,13 +22,6 @@
 Notes are stored locally in your OS app data directory (`notes.json`) rather than inside the project source folder:
 
 <details>
-<summary>Windows</summary>
-
-	C:\Users\<You>\AppData\Roaming\com.lumine.notespace\
-
-</details>
-
-<details>
 <summary>Linux</summary>
 
 	 ~/.local/share/com.lumine.notespace/
@@ -36,11 +29,31 @@ Notes are stored locally in your OS app data directory (`notes.json`) rather tha
 </details>
 
 <details>
-<summary>macOS</summary>
+<summary>Windows (not yet supported)</summary>
+
+	C:\Users\<You>\AppData\Roaming\com.lumine.notespace\
+
+</details>
+
+<details>
+<summary>macOS (not yet supported)</summary>
 
 	~/Library/Application Support/com.lumine.notespace/
 
 </details>
+
+## Usage
+
+### General info
+- Notes can be added via + button on the bottom right corner
+- Notes can be removed via X on the notes themselves - YOU CANNOT UNDO THIS ACTION!!!
+- Notes can be dragged around by the handle at the top
+- You can change the color of notes using the settings cogwheel icon on each note 
+
+### Shorcuts
+- Review shortcuts settings at any time (bottom left / tray icon -> Settings)
+- Show/hide window: <kbd>ctrl+alt+n</kbd>
+- Fullscreen: <kbd>ctrl+alt+f</kbd>
 
 ## Running Locally
 
