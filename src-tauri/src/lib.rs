@@ -195,7 +195,7 @@ pub fn run() {
                     .item(&MenuItem::with_id(app, "quit", "Quit", true, Some("CmdOrCtrl+Q"))?)
                     .build()?;
                 let _tray = TrayIconBuilder::new()
-                    .icon(app.default_window_icon().unwrap().clone())
+                    .icon(tauri::include_image!("icons/icon.png")) // app.default_window_icon().unwrap().clone() for fallback
                     .menu(&menu)
                     .on_menu_event(|app, event| handle_menu(app, event.id().as_ref()))
                     .build(app)?;
