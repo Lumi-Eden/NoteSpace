@@ -13,7 +13,8 @@
 | ✔️ | Fullscreen mode |
 | ✔️ | Transparent background / overlay effect |
 | ✔️ | System tray integration |
-| ❌ | Global keyboard shortcut to show/hide |
+| ✔️ | Global keyboard shortcut to show/hide |
+| ❌ | Ability to change shortcuts |
 
 ## Note Data Storage
 

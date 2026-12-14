@@ -1,3 +1,4 @@
+import settingsImg from "./assets/cogwheel.svg"
 import "./App.css";
 import { invoke } from "@tauri-apps/api/core";
 import { useState, useEffect } from "react";
@@ -5,7 +6,6 @@ import { useState, useEffect } from "react";
 import Note from "./components/Note";
 import { listen } from "@tauri-apps/api/event";
 import SettingsMenu from "./components/SettingsMenu";
-// import notes from "./data/notes.json";
 
 interface Position {
   x: number,
@@ -165,15 +165,24 @@ function App() {
         </div>
       )}
 
-      {/* Add note button - disappears with settings */}
+      {/* Add note button and settings icon - disappears with settings open */}
       {!isSettingsOpen &&
-        <button 
-          type="button" 
-          className="fixed w-8 h-8 right-4 bottom-4 bg-zinc-300 rounded-full cursor-pointer hover:bg-zinc-400"
-          onClick={() => handleNoteAdd()}
-        >
-          +
-        </button>
+        <div>
+          <img 
+            src={settingsImg} 
+            className="fixed w-8 h-8 bottom-4 left-4 invert-100 rounded-full cursor-pointer transition-all hover:rotate-90 hover:invert-75" 
+            onClick={() => setIsSettingsOpen(true)}
+          />
+          
+
+          <button 
+            type="button" 
+            className="fixed w-8 h-8 right-4 bottom-4 bg-zinc-300 rounded-full cursor-pointer transition-all hover:bg-zinc-400"
+            onClick={() => handleNoteAdd()}
+          >
+            +
+          </button>
+        </div>
       }
       
     </main>

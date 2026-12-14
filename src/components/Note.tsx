@@ -51,9 +51,11 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
     // Look through presets and if thisNote's color matches key in colorPresets, return only that preset
     const [activePreset, setActivePreset] = useState(colorPresets.find(p => p.key === thisNote.color) ?? colorPresets[0]); // <- If cant find a match, return first preset
 
+    // Setup for react draggable - position storing and drag bool state
     const [draggablePos, setDraggablePos] = useState(notePos);
     const [isDragging, setIsDragging] = useState(false);
 
+    // Bring to front logic
     const [zIndex, setZIndex] = useState(0);
     const bringToFront = () => setZIndex(++topZ);
 
