@@ -92,7 +92,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         >
             <div className="absolute" style={{ zIndex }} ref={noteRef}>
                 {/* Preset display */}
-                <div className={`bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right] ${colorMenuShown ? "right-full" : "right-0 "}`}>
+                <div className={`bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity] ${colorMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`}>
                     {colorPresets.map((preset) => (
                         // Color options
                         <div
@@ -110,7 +110,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                 </div>
 
                 {/* Note */}
-                <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-[transform: scale] duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
+                <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-transform duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
                     <header className={`note-handle ${headerBase} bg-zinc-800 border-b border-b-zinc-600 rounded-t-lg ${cursorGrab}`}>
                         <img src={cogwheel} className="w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate]" draggable="false" onClick={() => setColorMenuShown(!colorMenuShown)} />
                         <img src={lines} className="w-7 h-5 invert-60 pointer-none" draggable="false" />
