@@ -200,12 +200,12 @@ pub fn run() {
                     .on_menu_event(|app, event| handle_menu(app, event.id().as_ref()))
                     .build(app)?;
                 Ok(())
-        })
-        .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![
-            handle_note_remove, handle_note_add, handle_note_save, load_notes
-        ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+            })
+            .plugin(tauri_plugin_opener::init())
+            .invoke_handler(tauri::generate_handler![
+                handle_note_remove, handle_note_add, handle_note_save, load_notes
+            ])
+            .run(tauri::generate_context!())
+            .expect("error while running tauri application");
 }
 
