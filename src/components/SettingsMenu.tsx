@@ -18,6 +18,7 @@ export default function SettingsMenu({ isSettingsOpen, onSettingsClose }: Settin
         <div className="z-99999 fixed flex inset-0 w-full h-full"> {/* z-index so notes dont go above - Temporary fix!!!! */}
             {/* Settings popup window */}
             <div className="bg-zinc-400/25 flex flex-col w-[92%] h-[92%] m-auto rounded-2xl backdrop-blur-md">
+            
                 {/* Settings header */}
                 <header className="flex w-full h-14 border-b border-zinc-600">
                     <h2 className="text-2xl font-bold text-white m-auto">Settings</h2>
@@ -26,6 +27,7 @@ export default function SettingsMenu({ isSettingsOpen, onSettingsClose }: Settin
                         onClick={onSettingsClose}
                     >X</button>
                 </header>
+
                 {/* Settings content - start */}
                 <div className="flex flex-col w-full h-fit px-5 py-2">
                     <section className="text-white">
@@ -45,6 +47,7 @@ export default function SettingsMenu({ isSettingsOpen, onSettingsClose }: Settin
                     </section>
                 </div>
                 {/* Settings content - end */}
+
             </div>
         </div>
     )
