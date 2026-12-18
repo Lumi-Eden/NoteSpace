@@ -13,16 +13,24 @@ interface Size {
     height: number
 }
 
+interface Note {
+  id: string,
+  noteContent: string,
+  color: string,
+  position: Position,
+  size: Size
+}
+
 interface NoteProps {
-    thisNote: any,
+    thisNote: Note,
     textContent: string,
     notePos: Position,
     noteSize: Size
-    onColorChange: any,
-    onNoteContentChange: any,
-    onPosChange: any,
-    onSizeChange: any,
-    onXClick: any
+    onColorChange: (newColor: string) => void,
+    onNoteContentChange: (textValue: string) => void,
+    onPosChange: (newPosX: number, newPosY: number) => void,
+    onSizeChange: (newWidth: number, newHeight: number) => void,
+    onXClick: () => void
 }
 
 let topZ = 1; // Grows forever - works for now but should store order instead
@@ -103,10 +111,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                                 onColorChange(preset.key)
                             }}
                         ></div>
-
                     ))}
-                    {/* Vertical pill bar */}
-                    {/* <div className={`${activePreset.classes} w-2 h-[90%] m-auto border border-zinc-500 rounded-lg transition-colors`}></div> */}
                 </div>
 
                 {/* Note */}

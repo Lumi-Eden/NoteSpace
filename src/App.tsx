@@ -156,7 +156,7 @@ function App() {
             textContent={note.noteContent}
             notePos={note.position}
             noteSize={note.size}
-            onColorChange={(newColor: any) => handleNoteColorChange(note.id, newColor)}
+            onColorChange={(newColor: string) => handleNoteColorChange(note.id, newColor)}
             onNoteContentChange={(textValue: string) => handleNoteContentChange(note.id, textValue)}
             onPosChange={(newPosX: number, newPosY: number) => handleNotePosChange(note.id, newPosX, newPosY)}
             onSizeChange={(newWidth: number, newHeight: number) => handleNoteSizeChange(note.id, newWidth, newHeight)}
