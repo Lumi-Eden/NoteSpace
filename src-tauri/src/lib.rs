@@ -148,6 +148,7 @@ pub fn toggle_settings(app: &AppHandle, is_settings_open: bool) {
 pub fn handle_menu(app: &AppHandle, id: &str) {
     match id {
         "fullscreen" => toggle_fullscreen(app),
+        "show_hide" => toggle_window(app),
         "settings" => toggle_settings(app, true), // Here the content of the payload is set
         "quit" => app.exit(0),
         _ => {}
@@ -190,6 +191,7 @@ pub fn run() {
                 // Keep tray setup here
                 let menu = MenuBuilder::new(app)
                     .item(&MenuItem::with_id(app, "fullscreen", "Fullscreen mode", true, None::<&str>)?)
+                    .item(&MenuItem::with_id(app, "show_hide", "Show/hide", true, None::<&str>)?)
                     .item(&MenuItem::with_id(app, "settings", "Settings", true, None::<&str>)?)
                     .item(&MenuItem::with_id(app, "quit", "Quit", true, Some("CmdOrCtrl+Q"))?)
                     .build()?;
