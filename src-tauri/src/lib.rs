@@ -121,12 +121,11 @@ fn handle_note_save(app: AppHandle, note_arr: Vec<Note>) -> Result<Vec<Note>, St
 
 // Setup for fullscreen toggle
 pub fn toggle_fullscreen(app: &AppHandle) {
-    if let Some(win) = app.get_webview_window("main") {
-        if win.is_visible().unwrap_or(false) { // <- IMPORTANT - only when window visible
+    if let Some(win) = app.get_webview_window("main")
+        && win.is_visible().unwrap_or(false) { // <- IMPORTANT - only when window visible
             let fs = win.is_fullscreen().unwrap_or(false);
             win.set_fullscreen(!fs).ok();
         }
-    }
 }
 
 pub fn toggle_window(app: &AppHandle) {
