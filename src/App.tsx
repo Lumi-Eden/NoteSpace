@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 import Note from "./components/Note";
 import { listen } from "@tauri-apps/api/event";
 import SettingsMenu from "./components/SettingsMenu";
-import { Tiptap } from "@tiptap/react";
 
 interface Position {
   x: number,
