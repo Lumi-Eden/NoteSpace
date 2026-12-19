@@ -2,6 +2,9 @@ import { useRef, useState } from "react";
 import Draggable from "react-draggable";
 import cogwheel from "../assets/cogwheel.svg";
 import lines from "../assets/lines.png";
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import { Placeholder } from "@tiptap/extension-placeholder";
 
 interface Position {
     x: number,
@@ -33,6 +36,14 @@ interface NoteProps {
     onXClick: () => void
 }
 
+// Old notes were saved as plain text; new ones are HTML. Convert old ones on load.
+const toHtml = (s: string) => {
+    if (!s) return "";
+    if (/<\/?(p|strong|em|u|s|br)\b/i.test(s)) return s; // already HTML
+    const esc = s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return esc.split("\n").map(line => `<p>${line}</p>`).join("");
+};
+
 let topZ = 1; // Grows forever - works for now but should store order instead
 
 export default function Note({ thisNote, textContent, notePos, noteSize, onColorChange, onNoteContentChange, onPosChange, onSizeChange, onXClick }: NoteProps) {
@@ -53,7 +64,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
 
     const [colorMenuShown, setColorMenuShown] = useState(false);
 
-    // For react-draggable
+    // react-draggable setup
     const noteRef = useRef<HTMLDivElement>(null);
 
     // Look through presets and if thisNote's color matches key in colorPresets, return only that preset
@@ -71,6 +82,40 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         console.log(`Attempting to change color to ${color}...`);
         setActivePreset(colorPresets.find(p => p.key === color) ?? colorPresets[0]);
     }
+
+    // TipTap - rich text editor
+    const editor = useEditor({
+        extensions: [
+            StarterKit.configure({
+                blockquote: false, horizontalRule: false,
+            }),
+            Placeholder.configure({ placeholder: "Your note..." })
+        ],
+        content: toHtml(textContent),
+        editorProps: {
+            attributes: { class: "outline-none min-h-full" },
+        },
+        onUpdate: ({ editor }) => onNoteContentChange(editor.getHTML()),
+    });
+
+    // Re-renders only the toolbar's active states when the selection/marks change
+    const active = useEditorState({
+        editor,
+        selector: ({ editor }) => ({
+            bold: editor?.isActive("bold") ?? false,
+            italic: editor?.isActive("italic") ?? false,
+            underline: editor?.isActive("underline") ?? false,
+            strike: editor?.isActive("strike") ?? false,
+        }),
+    });
+
+    // Contents, classes and other for each button in toolbar
+    const tiptapToolbar = [
+        { label: "B", cls: "font-bold", on: active?.bold, run: () => editor?.chain().focus().toggleBold().run() },
+        { label: "I", cls: "italic", on: active?.italic, run: () => editor?.chain().focus().toggleItalic().run() },
+        { label: "U", cls: "unerline", on: active?.underline, run: () => editor?.chain().focus().toggleUnderline().run() },
+        { label: "S", cls: "line-through", on: active?.strike, run: () => editor?.chain().focus().toggleStrike().run() },
+    ]
 
     return (
         <Draggable
@@ -100,7 +145,10 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         >
             <div className="absolute" style={{ zIndex }} ref={noteRef}>
                 {/* Preset display */}
-                <div className={`bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity] ${colorMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`}>
+                <div className={
+                        `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity,scale] 
+                        ${colorMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`
+                    }>
                     {colorPresets.map((preset) => (
                         // Color options
                         <div
@@ -114,6 +162,24 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     ))}
                 </div>
 
+                {/* Toolbar */}
+                <div className={
+                        `bg-zinc-800 absolute flex flex-col gap-1 w-5 h-fit p-2 pr-5 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
+                        ${colorMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
+                        }>
+                    {tiptapToolbar.map(b => (
+                        <button
+                            key={b.label}
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={b.run}
+                            className={`text-white w-4 h-4 text-sm rounded cursor-pointer ${b.cls}`}
+                        >
+                            {b.label}
+                        </button>
+                    ))}
+                </div>
+
                 {/* Note */}
                 <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-transform duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
                     <header className={`note-handle ${headerBase} bg-zinc-800 border-b border-b-zinc-600 rounded-t-lg ${cursorGrab}`}>
@@ -122,7 +188,24 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                         <span className="text-zinc-200 text-xl leading-6 cursor-pointer" onClick={onXClick}>x</span>
                     </header>
 
-                    <textarea
+                    {/* Note content */}
+                    <div
+                        style={{ width: `${noteSize.width}px`, height: `${noteSize.height}px` }}
+                        className={`${textareaBase} ${activePreset.classes} resize overflow-auto min-w-28 min-h-27 rounded-b-lg focus:outline-0 transition-colors`}
+                        onClick={() => editor?.commands.focus()}
+                        onMouseUp={(e) => {
+                            const target = e.currentTarget;
+                            if (target.offsetWidth !== noteSize.width || target.offsetHeight !== noteSize.height) {
+                                onSizeChange(target.offsetWidth, target.offsetHeight);
+                            }
+                        }}
+                        aria-placeholder="Your note..."
+                    >
+                        <EditorContent editor={editor} className="h-[90%]" />
+                    </div>
+
+                    {/* OLD SYSTEM - doesnt allow rich text - will get deleted upon confirm of functionality */}
+                    {/* <textarea
                         style={{ width: `${noteSize.width}px`, height: `${noteSize.height}px` }}
                         className={`${textareaBase} ${activePreset.classes} resize min-w-28 min-h-27 rounded-b-lg focus:outline-0 transition-colors`}
                         onMouseUp={(e) => {
@@ -137,7 +220,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                         }}
                         placeholder="Your note..."
                         defaultValue={textContent}
-                    ></textarea>
+                    ></textarea> */}
                 </div>
             </div>
         </Draggable>
