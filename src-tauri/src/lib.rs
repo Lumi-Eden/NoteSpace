@@ -33,11 +33,11 @@ struct Note {
 }
 
 fn default_pos() -> Position {
-    Position { x: 5, y: 5 }
+    Position { x: 45, y: 45 }
 }
 
 fn default_size() -> Size {
-    Size { width: 15, height: 10 }
+    Size { width: 285, height:200 }
 }
 
 // Gets or sets up notes.json inside local appdata
