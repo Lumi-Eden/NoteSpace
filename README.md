@@ -22,16 +22,16 @@
 Notes are stored locally in your OS app data directory (`notes.json`) rather than inside the project source folder:
 
 <details>
-<summary>Linux</summary>
+<summary>Windows</summary>
 
-	 ~/.local/share/com.lumine.notespace/
+	C:\Users\<You>\AppData\Roaming\com.lumine.notespace\
 
 </details>
 
 <details>
-<summary>Windows (not yet supported)</summary>
+<summary>Linux</summary>
 
-	C:\Users\<You>\AppData\Roaming\com.lumine.notespace\
+	 ~/.local/share/com.lumine.notespace/
 
 </details>
 
@@ -53,7 +53,20 @@ Notes are stored locally in your OS app data directory (`notes.json`) rather tha
 ### Shorcuts
 - Review shortcuts settings at any time (bottom left / tray icon -> Settings)
 - Show/hide window: <kbd>ctrl+alt+n</kbd>
-- Fullscreen: <kbd>ctrl+alt+f</kbd>
+- Fullscreen: <kbd>ctrl+alt+f</kbd>§
+
+## Notice for Linux users
+On Linux with the proprietary NVIDIA driver, dragging notes can stutter and the
+note may end up slightly off from where the cursor released it. This was
+reproduced on both Wayland and X11.
+
+The WebKitGTK DMABUF renderer is a suspect, but disabling it
+(`WEBKIT_DISABLE_DMABUF_RENDERER=1`) causes major rendering glitches, so it's
+not recommended. Other launch options (`__NV_DISABLE_EXPLICIT_SYNC=1`) didn't
+help.
+
+Windows is unaffected. There is no fix yet; this will be revisited when
+WebKitGTK, the NVIDIA driver, or Tauri changes, or if a fix is found.
 
 ## Running Locally
 
