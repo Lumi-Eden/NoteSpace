@@ -14,8 +14,8 @@
 | ✔️ | Transparent background / overlay effect |
 | ✔️ | System tray integration |
 | ✔️ | Global keyboard shortcut to show/hide |
+| ✔️ | Rich text editor |
 | ❌ | Changing shortcuts |
-| ❌ | Changing fonts |
 
 ## Note Data Storage
 
