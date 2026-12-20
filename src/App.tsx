@@ -180,9 +180,10 @@ function App() {
             className="fixed flex w-8 h-8 right-4 bottom-4 bg-zinc-300 rounded-full cursor-pointer transition-all hover:bg-zinc-400"
             onClick={() => handleNoteAdd()}
           >
-              <svg viewBox="0 0 16 16" className="w-4 h-4 m-auto" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M8 3v10M3 8h10" />
-              </svg>
+            {/* + sign */}
+            <svg viewBox="0 0 16 16" className="w-4 h-4 m-auto" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M8 3v10M3 8h10" />
+            </svg>
           </button>
         </div>
       }
