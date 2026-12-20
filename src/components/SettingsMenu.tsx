@@ -15,7 +15,7 @@ export default function SettingsMenu({ isSettingsOpen, onSettingsClose }: Settin
     if (!isSettingsOpen) return null;
     return (
         // Overlay
-        <div className="z-99999 fixed flex inset-0 w-full h-full"> {/* z-index so notes dont go above - Temporary fix!!!! */}
+        <div className="z-999999 fixed flex inset-0 w-full h-full"> {/* z-index so notes dont go above - Temporary fix!!!! */}
             {/* Settings popup window */}
             <div className="bg-zinc-400/25 flex flex-col w-[92%] h-[92%] m-auto rounded-2xl backdrop-blur-md">
             

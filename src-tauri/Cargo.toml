@@ -1,6 +1,6 @@
 [package]
 name = "notespace"
-version = "0.1.0"
+version = "0.8.5"
 description = "A floating notes app"
 authors = ["you"]
 edition = "2024"
