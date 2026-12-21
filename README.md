@@ -53,7 +53,7 @@ Notes are stored locally in your OS app data directory (`notes.json`) rather tha
 ### Shorcuts
 - Review shortcuts settings at any time (bottom left / tray icon -> Settings)
 - Show/hide window: <kbd>ctrl+alt+n</kbd>
-- Fullscreen: <kbd>ctrl+alt+f</kbd>§
+- Fullscreen: <kbd>ctrl+alt+f</kbd>
 
 ## Notice for Linux users
 On Linux with the proprietary NVIDIA driver, dragging notes can stutter and the
