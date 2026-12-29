@@ -5,6 +5,7 @@ import lines from "../assets/lines.png";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extension-placeholder";
+import { FontSize, TextStyle } from "@tiptap/extension-text-style";
 
 interface Position {
     x: number,
@@ -87,9 +88,12 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
     const editor = useEditor({
         extensions: [
             StarterKit.configure({
-                blockquote: false, horizontalRule: false,
+                blockquote: false,
+                horizontalRule: false,
             }),
-            Placeholder.configure({ placeholder: "Your note..." })
+            Placeholder.configure({ placeholder: "Your note..." }),
+            TextStyle,
+            FontSize,
         ],
         content: toHtml(textContent),
         editorProps: {
