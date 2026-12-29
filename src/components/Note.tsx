@@ -109,11 +109,11 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         }),
     });
 
-    // Contents, classes and other for each button in toolbar
+    // Contents, classes and functionality for each button in toolbar
     const tiptapToolbar = [
         { label: "B", cls: "font-bold", on: active?.bold, run: () => editor?.chain().focus().toggleBold().run() },
         { label: "I", cls: "italic", on: active?.italic, run: () => editor?.chain().focus().toggleItalic().run() },
-        { label: "U", cls: "unerline", on: active?.underline, run: () => editor?.chain().focus().toggleUnderline().run() },
+        { label: "U", cls: "underline", on: active?.underline, run: () => editor?.chain().focus().toggleUnderline().run() },
         { label: "S", cls: "line-through", on: active?.strike, run: () => editor?.chain().focus().toggleStrike().run() },
     ]
 
@@ -144,7 +144,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
             position={draggablePos}
         >
             <div className="absolute" style={{ zIndex }} ref={noteRef}>
-                {/* Preset display */}
+                {/* Color preset toolbar */}
                 <div className={
                         `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity,scale] 
                         ${colorMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`
@@ -164,7 +164,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
 
                 {/* Toolbar */}
                 <div className={
-                        `bg-zinc-800 absolute flex flex-col gap-1 w-5 h-fit p-2 pr-5 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
+                        `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
                         ${colorMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
                         }>
                     {tiptapToolbar.map(b => (
@@ -173,7 +173,9 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                             type="button"
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={b.run}
-                            className={`text-white w-4 h-4 text-sm rounded cursor-pointer ${b.cls}`}
+                            className={`text-sm rounded cursor-pointer ${b.cls} transition-[width,height]
+                                ${b.on ? "w-5 h-5 my-0.5 bg-white text-zinc-900 ring-1 ring-white/40" : "w-4 h-4  text-zinc-200 hover:bg-zinc-700 hover:text-white"}
+                            `}
                         >
                             {b.label}
                         </button>
