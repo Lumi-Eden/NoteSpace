@@ -209,24 +209,6 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     >
                         <EditorContent editor={editor} className="h-[90%]" />
                     </div>
-
-                    {/* OLD SYSTEM - doesnt allow rich text - will get deleted upon confirm of functionality */}
-                    {/* <textarea
-                        style={{ width: `${noteSize.width}px`, height: `${noteSize.height}px` }}
-                        className={`${textareaBase} ${activePreset.classes} resize min-w-28 min-h-27 rounded-b-lg focus:outline-0 transition-colors`}
-                        onMouseUp={(e) => {
-                            const target = e.currentTarget;
-                            if (target.offsetWidth !== noteSize.width || target.offsetHeight !== noteSize.height) {
-                                onSizeChange(target.offsetWidth, target.offsetHeight);
-                            }
-                        }}
-                        onChange={(e) => {
-                            let textValue = e.target.value;
-                            onNoteContentChange(textValue);
-                        }}
-                        placeholder="Your note..."
-                        defaultValue={textContent}
-                    ></textarea> */}
                 </div>
             </div>
         </Draggable>
