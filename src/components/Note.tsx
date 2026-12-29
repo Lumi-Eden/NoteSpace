@@ -146,14 +146,14 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
             <div className="absolute" style={{ zIndex }} ref={noteRef}>
                 {/* Color preset toolbar */}
                 <div className={
-                        `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-20 h-35 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity,scale] 
+                        `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-18 h-33 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity,scale] 
                         ${colorMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`
                     }>
                     {colorPresets.map((preset) => (
                         // Color options
                         <div
                             key={preset.key}
-                            className={`w-5 h-5 ${preset.classes} border border-black/15 shadow-lg cursor-pointer hover:ring-2 hover:ring-zinc-700 hover:ring-offset-2`}
+                            className={`w-5 h-5 ${preset.classes} border border-black/15 shadow-lg rounded-full cursor-pointer hover:ring-2 hover:ring-zinc-700 hover:ring-offset-2`}
                             onClick={() => {
                                 handleColorChange(preset.key); // Will need merging with onColorChange()
                                 onColorChange(preset.key)
