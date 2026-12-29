@@ -185,9 +185,9 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                 {/* Note */}
                 <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-transform duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
                     <header className={`note-handle ${headerBase} bg-zinc-800 border-b border-b-zinc-600 rounded-t-lg ${cursorGrab}`}>
-                        <img src={cogwheel} className="w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate]" draggable="false" onClick={() => setColorMenuShown(!colorMenuShown)} />
+                        <img src={cogwheel} className={`w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate] ${isDragging ? "p-0.5 scale-140" : ""}`} draggable="false" onClick={() => setColorMenuShown(!colorMenuShown)} />
                         <img src={lines} className="w-7 h-5 invert-60 pointer-none" draggable="false" />
-                        <span className="text-zinc-200 text-xl leading-6 cursor-pointer" onClick={onXClick}>x</span>
+                        <span className={`text-zinc-200 text-xl leading-6 cursor-pointer`} onClick={onXClick}>x</span>
                     </header>
 
                     {/* Note content */}
