@@ -121,6 +121,16 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         { label: "S", cls: "line-through", on: active?.strike, run: () => editor?.chain().focus().toggleStrike().run() },
     ]
 
+    const tiptapFontSizeBar = [
+        { label: "16px", run: () => editor.chain().focus().setFontSize("16px") },
+        { label: "8px", run: () => editor.chain().focus().setFontSize("8px") },
+        { label: "12px", run: () => editor.chain().focus().setFontSize("12px") },
+        { label: "18px", run: () => editor.chain().focus().setFontSize("18px") },
+        { label: "24px", run: () => editor.chain().focus().setFontSize("24px") },
+        { label: "28px", run: () => editor.chain().focus().setFontSize("28px") },
+        { label: "32px", run: () => editor.chain().focus().setFontSize("32px") },
+    ]
+
     return (
         <Draggable
             nodeRef={noteRef}
@@ -166,7 +176,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     ))}
                 </div>
 
-                {/* Toolbar */}
+                {/* Rich text Toolbar */}
                 <div className={
                         `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
                         ${colorMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
@@ -186,12 +196,32 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     ))}
                 </div>
 
+                {/* Font size Toolbar */}
+                <div className={
+                    `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 right-3 rounded-b-lg transition-[top,opacity,scale] 
+                    ${colorMenuShown ? "top-full opacity-100" : "top-0 opacity-0"}`
+                }>
+                    <select
+                        onChange={(e) => {
+                            const newFSize = e.target.value // New font size selected
+                            if (!editor) return;
+                            if (!newFSize) editor.chain().focus().unsetFontSize().run(); // If no new font size -> fallback to default
+                            else editor.chain().focus().setFontSize(newFSize).run(); // Set font size to newly selected font size
+                        }}
+                    >
+                        {/* fsb = fontsize btn */}
+                        {tiptapFontSizeBar.map(fsb => (
+                            <option value={fsb.label}>{fsb.label}</option>
+                        ))}
+                    </select>
+                </div>
+
                 {/* Note */}
                 <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-transform duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
                     <header className={`note-handle ${headerBase} bg-zinc-800 border-b border-b-zinc-600 rounded-t-lg ${cursorGrab}`}>
                         <img src={cogwheel} className={`w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate] ${isDragging ? "p-0.5 scale-140" : ""}`} draggable="false" onClick={() => setColorMenuShown(!colorMenuShown)} />
                         <img src={lines} className="w-7 h-5 invert-60 pointer-none" draggable="false" />
-                        <span className={`text-zinc-200 text-xl leading-6 cursor-pointer`} onClick={onXClick}>x</span>
+                        <span className={`text-zinc-200 text-xl leading-6 cursor-pointer`} onMouseDown={onXClick}>x</span>
                     </header>
 
                     {/* Note content */}
