@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
 import Draggable from "react-draggable";
+
 import cogwheel from "../assets/cogwheel.svg";
 import lines from "../assets/lines.png";
-import colorPickerImg from "../assets/text-to-image-c.png"
+import textImg from "../assets/text.png";
+import noteWhiteSvg from "../assets/notespace-white.svg";
 
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -67,7 +69,6 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
 
     const [customMenuShown, setCustomMenuShown] = useState(false);
     const [textColorMenuShown, setTextColorMenuShown] = useState(false);
-    const [TextOrNoteDisplay] = useState("Text")
 
     // react-draggable setup
     const noteRef = useRef<HTMLDivElement>(null);
@@ -172,10 +173,17 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     <div className={
                         `bg-zinc-800 -z-10 flex flex-col flex-wrap w-18 h-10 p-2 mr-1 rounded-tl-2xl`
                     }>
-                        {/* <span className="text-zinc-400 text-xs">
-                            {TextOrNoteDisplay}
-                        </span> */}
-                        <img src={colorPickerImg} className="w-7 m-auto grayscale-100 invert-100"
+                        {/* T icon */}
+                        <img src={textImg} className={`absolute w-7 p-0.5 m-auto bg-zinc-300 grayscale-100 invert-100 translate-x-1/2 transition-[opacity,rotate] duration-300
+                            ${textColorMenuShown ? "opacity-100" : "opacity-0 rotate-360"}
+                        `}
+                            onClick={() => setTextColorMenuShown(prev => !prev)}
+                        />
+                        {/* Note icon */}
+                        <img src={noteWhiteSvg}
+                            className={`absolute w-7 bg-zinc-800 translate-x-1/2 transition-[opacity,rotate] duration-300
+                                ${textColorMenuShown ? "opacity-0 -rotate-360" : "opacity-100"}
+                            `} 
                             onClick={() => setTextColorMenuShown(prev => !prev)}
                         />
                     </div>
