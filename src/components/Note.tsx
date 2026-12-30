@@ -71,6 +71,8 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         { key: "blue", classes: "bg-blue-600", hex: "#2563eb" },
         { key: "green", classes: "bg-green-600", hex: "#16a34a" },
         { key: "yellow", classes: "bg-amber-400", hex: "#fbbf24" },
+        { key: "gray", classes: "bg-gray-500", hex: "#6b7280" },
+        { key: "purple", classes: "bg-purple-700", hex: "#6d28d9" },
         { key: "black", classes: "bg-black", hex: "#27272a" },
         { key: "white", classes: "bg-zinc-200", hex: "#e4e4e7" }
     ]
@@ -193,6 +195,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                         <img src={textImg} className={`absolute w-7 p-0.5 m-auto bg-zinc-300 grayscale-100 invert-100 translate-x-1/2 transition-[opacity,rotate] duration-300
                             ${textColorMenuShown ? "opacity-100" : "opacity-0 rotate-360"}
                         `}
+                            draggable="false"
                             onClick={() => setTextColorMenuShown(prev => !prev)}
                         />
                         {/* Note icon */}
@@ -200,6 +203,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                             className={`absolute w-7 bg-zinc-800 translate-x-1/2 transition-[opacity,rotate] duration-300
                                 ${textColorMenuShown ? "opacity-0 -rotate-360" : "opacity-100"}
                             `} 
+                            draggable="false"
                             onClick={() => setTextColorMenuShown(prev => !prev)}
                         />
                     </div>
@@ -294,7 +298,11 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     <div
                         style={{ width: `${noteSize.width}px`, height: `${noteSize.height}px` }}
                         className={`${textareaBase} ${activePreset.classes} resize overflow-auto min-w-28 min-h-27 text-zinc-800 rounded-b-lg focus:outline-0 transition-colors`}
-                        onClick={() => editor?.commands.focus()}
+                        onClick={() => {
+                            editor?.commands.focus();
+                            setCustomMenuShown(true);    // Show note settings menu,
+                            setTextColorMenuShown(true); // when a user clicks it.
+                        }}
                         onMouseUp={(e) => {
                             const target = e.currentTarget;
                             if (target.offsetWidth !== noteSize.width || target.offsetHeight !== noteSize.height) {
