@@ -9,7 +9,7 @@ import noteWhiteSvg from "../assets/notespace-white.svg";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extension-placeholder";
-import { FontSize, TextStyle } from "@tiptap/extension-text-style";
+import { FontSize, TextStyle, Color } from "@tiptap/extension-text-style";
 
 interface Position {
     x: number,
@@ -66,6 +66,14 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         { key: "rose", classes: "bg-rose-300", shadow: "shadow-rose-400" },
         { key: "mauve", classes: "bg-mauve-400", shadow: "shadow-mauve-400" }
     ]
+    const textColorPresets = [
+        { key: "red", classes: "bg-red-600", hex: "#dc2626" },
+        { key: "blue", classes: "bg-blue-600", hex: "#2563eb" },
+        { key: "green", classes: "bg-green-600", hex: "#16a34a" },
+        { key: "yellow", classes: "bg-amber-400", hex: "#fbbf24" },
+        { key: "black", classes: "bg-black", hex: "#27272a" },
+        { key: "white", classes: "bg-zinc-200", hex: "#e4e4e7" }
+    ]
 
     const [customMenuShown, setCustomMenuShown] = useState(false);
     const [textColorMenuShown, setTextColorMenuShown] = useState(false);
@@ -99,6 +107,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
             Placeholder.configure({ placeholder: "Your note..." }),
             TextStyle,
             FontSize,
+            Color
         ],
         content: toHtml(textContent),
         editorProps: {
@@ -135,6 +144,13 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         { label: "28px", run: () => editor.chain().focus().setFontSize("28px") },
         { label: "32px", run: () => editor.chain().focus().setFontSize("32px") },
     ]
+
+    const applyTextColor = (color: string) => {
+        if (!editor) return;
+
+        if (!color) editor.chain().focus().unsetColor().run();
+        else editor.chain().focus().setColor(color).run();
+    }
 
     return (
         <Draggable
@@ -191,15 +207,24 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     <div>
                         {/* Text color picker */}
                         <div className={
-                            `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
+                            `bg-zinc-800 -z-10 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
                             ${textColorMenuShown ? "left-0 opacity-100" : "left-full opacity-0"}`
                         }>
-
+                            {textColorPresets.map((preset) => (
+                                // Color options
+                                <div
+                                    key={preset.key}
+                                    className={`w-5 h-5 ${preset.classes} border border-black/15 shadow-lg rounded-full cursor-pointer hover:ring-2 hover:ring-zinc-700 hover:ring-offset-2`}
+                                    onClick={() => {
+                                        applyTextColor(preset.hex)
+                                    }}
+                                ></div>
+                            ))}
                         </div>
 
                         {/* Note color picker */}
                         <div className={
-                            `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
+                            `bg-zinc-800 -z-10 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
                             ${textColorMenuShown ? "left-full opacity-0" : "left-0 opacity-100"}`
                         }>  
                             {colorPresets.map((preset) => (
@@ -268,7 +293,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     {/* Note content */}
                     <div
                         style={{ width: `${noteSize.width}px`, height: `${noteSize.height}px` }}
-                        className={`${textareaBase} ${activePreset.classes} resize overflow-auto min-w-28 min-h-27 rounded-b-lg focus:outline-0 transition-colors`}
+                        className={`${textareaBase} ${activePreset.classes} resize overflow-auto min-w-28 min-h-27 text-zinc-800 rounded-b-lg focus:outline-0 transition-colors`}
                         onClick={() => editor?.commands.focus()}
                         onMouseUp={(e) => {
                             const target = e.currentTarget;
