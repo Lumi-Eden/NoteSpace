@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import Draggable from "react-draggable";
 import cogwheel from "../assets/cogwheel.svg";
 import lines from "../assets/lines.png";
+import colorPickerImg from "../assets/text-to-image-c.png"
+
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extension-placeholder";
@@ -63,7 +65,9 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
         { key: "mauve", classes: "bg-mauve-400", shadow: "shadow-mauve-400" }
     ]
 
-    const [colorMenuShown, setColorMenuShown] = useState(false);
+    const [customMenuShown, setCustomMenuShown] = useState(false);
+    const [textColorMenuShown, setTextColorMenuShown] = useState(false);
+    const [TextOrNoteDisplay] = useState("Text")
 
     // react-draggable setup
     const noteRef = useRef<HTMLDivElement>(null);
@@ -160,26 +164,55 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
             <div className="absolute" style={{ zIndex }} ref={noteRef}>
                 {/* Color preset toolbar */}
                 <div className={
-                        `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-18 h-33 p-3 mr-1 top-1/2 -translate-y-1/2 rounded-l-2xl transition-[right,opacity,scale] 
-                        ${colorMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`
+                    `flex flex-col absolute gap-y-1 top-1/4 -translate-y-1/4 cursor-pointer transition-[right,opacity,scale]
+                    ${customMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`
+                }>
+
+                    {/* Color pick switch icon */}
+                    <div className={
+                        `bg-zinc-800 -z-10 flex flex-col flex-wrap w-18 h-10 p-2 mr-1 rounded-tl-2xl`
                     }>
-                    {colorPresets.map((preset) => (
-                        // Color options
-                        <div
-                            key={preset.key}
-                            className={`w-5 h-5 ${preset.classes} border border-black/15 shadow-lg rounded-full cursor-pointer hover:ring-2 hover:ring-zinc-700 hover:ring-offset-2`}
-                            onClick={() => {
-                                handleColorChange(preset.key); // Will need merging with onColorChange()
-                                onColorChange(preset.key)
-                            }}
-                        ></div>
-                    ))}
+                        {/* <span className="text-zinc-400 text-xs">
+                            {TextOrNoteDisplay}
+                        </span> */}
+                        <img src={colorPickerImg} className="w-7 m-auto grayscale-100 invert-100"
+                            onClick={() => setTextColorMenuShown(prev => !prev)}
+                        />
+                    </div>
+
+                    <div>
+                        {/* Text color picker */}
+                        <div className={
+                            `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
+                            ${textColorMenuShown ? "left-0 opacity-100" : "left-full opacity-0"}`
+                        }>
+
+                        </div>
+
+                        {/* Note color picker */}
+                        <div className={
+                            `bg-zinc-800 -z-10 absolute flex flex-col flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
+                            ${textColorMenuShown ? "left-full opacity-0" : "left-0 opacity-100"}`
+                        }>  
+                            {colorPresets.map((preset) => (
+                                // Color options
+                                <div
+                                    key={preset.key}
+                                    className={`w-5 h-5 ${preset.classes} border border-black/15 shadow-lg rounded-full cursor-pointer hover:ring-2 hover:ring-zinc-700 hover:ring-offset-2`}
+                                    onClick={() => {
+                                        handleColorChange(preset.key); // Will need merging with onColorChange()
+                                        onColorChange(preset.key)
+                                    }}
+                                ></div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
                 {/* Rich text Toolbar */}
                 <div className={
                         `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
-                        ${colorMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
+                        ${customMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
                         }>
                     {tiptapToolbar.map(b => (
                         <button
@@ -199,7 +232,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                 {/* Font size Toolbar */}
                 <div className={
                     `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 right-3 rounded-b-lg transition-[top,opacity,scale] 
-                    ${colorMenuShown ? "top-full opacity-100" : "top-0 opacity-0"}`
+                    ${customMenuShown ? "top-full opacity-100" : "top-0 opacity-0"}`
                 }>
                     <select
                         onChange={(e) => {
@@ -219,7 +252,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                 {/* Note */}
                 <div className={`${base} shadow-2xl shadow-${activePreset.key}-400 transition-transform duration-150 ${isDragging ? "scale-105" : "scale-100"}`} >
                     <header className={`note-handle ${headerBase} bg-zinc-800 border-b border-b-zinc-600 rounded-t-lg ${cursorGrab}`}>
-                        <img src={cogwheel} className={`w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate] ${isDragging ? "p-0.5 scale-140" : ""}`} draggable="false" onClick={() => setColorMenuShown(!colorMenuShown)} />
+                        <img src={cogwheel} className={`w-4 invert-75 cursor-pointer hover:rotate-90 transition-[rotate] ${isDragging ? "p-0.5 scale-140" : ""}`} draggable="false" onClick={() => setCustomMenuShown(!customMenuShown)} />
                         <img src={lines} className="w-7 h-5 invert-60 pointer-none" draggable="false" />
                         <span className={`text-zinc-200 text-xl leading-6 cursor-pointer`} onMouseDown={onXClick}>x</span>
                     </header>
