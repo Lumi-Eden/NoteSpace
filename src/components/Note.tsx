@@ -138,13 +138,13 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
     ]
 
     const tiptapFontSizeBar = [
-        { label: "16px", run: () => editor.chain().focus().setFontSize("16px") },
-        { label: "8px", run: () => editor.chain().focus().setFontSize("8px") },
-        { label: "12px", run: () => editor.chain().focus().setFontSize("12px") },
-        { label: "18px", run: () => editor.chain().focus().setFontSize("18px") },
-        { label: "24px", run: () => editor.chain().focus().setFontSize("24px") },
-        { label: "28px", run: () => editor.chain().focus().setFontSize("28px") },
-        { label: "32px", run: () => editor.chain().focus().setFontSize("32px") },
+        { label: "16", value: "16px", run: () => editor.chain().focus().setFontSize("16px") },
+        { label: "8", value: "8px", run: () => editor.chain().focus().setFontSize("8px") },
+        { label: "12", value: "12px", run: () => editor.chain().focus().setFontSize("12px") },
+        { label: "18", value: "18px", run: () => editor.chain().focus().setFontSize("18px") },
+        { label: "24", value: "24px", run: () => editor.chain().focus().setFontSize("24px") },
+        { label: "28", value: "28px", run: () => editor.chain().focus().setFontSize("28px") },
+        { label: "32", value: "32px", run: () => editor.chain().focus().setFontSize("32px") },
     ]
 
     const applyTextColor = (color: string) => {
@@ -183,14 +183,12 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
             <div className="absolute" style={{ zIndex }} ref={noteRef}>
                 {/* Color preset toolbar */}
                 <div className={
-                    `flex flex-col absolute gap-y-1 top-1/4 -translate-y-1/4 cursor-pointer transition-[right,opacity,scale]
-                    ${customMenuShown ? "right-full opacity-100" : "right-0 opacity-0"}`
+                    `flex flex-col absolute gap-y-1 top-1/2 -translate-y-1/2 cursor-pointer transition-[right,opacity]
+                    ${customMenuShown ? "right-full opacity-100" : "right-0 opacity-0 pointer-events-none"}`
                 }>
 
                     {/* Color pick switch icon */}
-                    <div className={
-                        `bg-zinc-800 -z-10 flex flex-col flex-wrap w-18 h-10 p-2 mr-1 rounded-tl-2xl`
-                    }>
+                    <div className={`bg-zinc-800 -z-10 flex flex-col flex-wrap w-18 h-10 p-2 mr-1 rounded-tl-2xl`}>
                         {/* T icon */}
                         <img src={textImg} className={`absolute w-7 p-0.5 m-auto bg-zinc-300 grayscale-100 invert-100 translate-x-1/2 transition-[opacity,rotate] duration-300
                             ${textColorMenuShown ? "opacity-100" : "opacity-0 rotate-360"}
@@ -208,11 +206,11 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                         />
                     </div>
 
-                    <div>
+                    <div className="relative flex h-33">
                         {/* Text color picker */}
                         <div className={
-                            `bg-zinc-800 -z-10 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
-                            ${textColorMenuShown ? "left-0 opacity-100" : "left-full opacity-0"}`
+                            `bg-zinc-800 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 transition-[left]
+                            ${textColorMenuShown ? "left-0 opacity-100" : "left-full opacity-0 pointer-events-none"}`
                         }>
                             {textColorPresets.map((preset) => (
                                 // Color options
@@ -228,8 +226,8 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
 
                         {/* Note color picker */}
                         <div className={
-                            `bg-zinc-800 -z-10 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 rounded-bl-2xl transition-[left]
-                            ${textColorMenuShown ? "left-full opacity-0" : "left-0 opacity-100"}`
+                            `bg-zinc-800 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 transition-[left]
+                            ${textColorMenuShown ? "left-full opacity-0 pointer-events-none" : "left-0 opacity-100"}`
                         }>  
                             {colorPresets.map((preset) => (
                                 // Color options
@@ -244,13 +242,34 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                             ))}
                         </div>
                     </div>
+
+                    {/* Font size Toolbar */}
+                    <div className={
+                        `bg-zinc-800 flex flex-col gap-1 w-18 h-12 p-2 pr-3 rounded-b-lg transition-[left,opacity] 
+                        ${customMenuShown ? "left-0 opacity-100" : "left-full opacity-0"}`
+                    }>
+                        <select
+                            className="text-md"
+                            onChange={(e) => {
+                                const newFSize = e.target.value // New font size selected
+                                if (!editor) return;
+                                if (!newFSize) editor.chain().focus().unsetFontSize().run(); // If no new font size -> fallback to default
+                                else editor.chain().focus().setFontSize(newFSize).run(); // Set font size to newly selected font size
+                            }}
+                        >
+                            {/* fsb = fontsize btn */}
+                            {tiptapFontSizeBar.map(fsb => (
+                                <option key={fsb.label} value={fsb.value}>{fsb.label}</option>
+                            ))}
+                        </select>
+                    </div>
                 </div>
 
                 {/* Rich text Toolbar */}
                 <div className={
-                        `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
-                        ${customMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
-                        }>
+                    `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 top-1/2 -translate-y-1/2 rounded-r-lg transition-[left,opacity,scale] 
+                    ${customMenuShown ? "left-full opacity-100" : "left-0 opacity-0"}`
+                }>
                     {tiptapToolbar.map(b => (
                         <button
                             key={b.label}
@@ -264,26 +283,6 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                             {b.label}
                         </button>
                     ))}
-                </div>
-
-                {/* Font size Toolbar */}
-                <div className={
-                    `bg-zinc-800 absolute flex flex-col gap-1 w-fit h-fit p-2 pr-3 right-3 rounded-b-lg transition-[top,opacity,scale] 
-                    ${customMenuShown ? "top-full opacity-100" : "top-0 opacity-0"}`
-                }>
-                    <select
-                        onChange={(e) => {
-                            const newFSize = e.target.value // New font size selected
-                            if (!editor) return;
-                            if (!newFSize) editor.chain().focus().unsetFontSize().run(); // If no new font size -> fallback to default
-                            else editor.chain().focus().setFontSize(newFSize).run(); // Set font size to newly selected font size
-                        }}
-                    >
-                        {/* fsb = fontsize btn */}
-                        {tiptapFontSizeBar.map(fsb => (
-                            <option value={fsb.label}>{fsb.label}</option>
-                        ))}
-                    </select>
                 </div>
 
                 {/* Note */}
