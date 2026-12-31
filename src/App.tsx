@@ -113,9 +113,10 @@ function App() {
 
     clearTimeout(saveTimers[noteId])
 
+    // Debounce
     saveTimers[noteId] = setTimeout(() => {
       handleSave(newNoteArr);
-    }, 3000);
+    }, 1200);
   }
 
   const handleNotePosChange = (noteId: string, newPosX: number, newPosY: number) => {
