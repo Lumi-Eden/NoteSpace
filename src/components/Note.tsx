@@ -11,6 +11,8 @@ import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extension-placeholder";
 import { FontSize, TextStyle, Color } from "@tiptap/extension-text-style";
 
+import handleFontSizeStep from "../utils/handleFontSizeStep";
+
 interface Position {
     x: number,
     y: number
@@ -100,6 +102,20 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
     }
 
     // TipTap - rich text editor
+    const FontSizeSteps = FontSize.extend({
+        addKeyboardShortcuts() {
+            return {
+                "Ctrl-Alt-,": () => {
+                    handleFontSizeStep(this.editor, "down");
+                },
+                "Ctrl-Alt-.": () => {
+                    handleFontSizeStep(this.editor, "up")
+                }
+            }
+        }
+    })
+
+    // Editor itself
     const editor = useEditor({
         extensions: [
             StarterKit.configure({
@@ -108,7 +124,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
             }),
             Placeholder.configure({ placeholder: "Your note..." }),
             TextStyle,
-            FontSize,
+            FontSizeSteps,
             Color
         ],
         content: toHtml(textContent),
