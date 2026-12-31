@@ -13,7 +13,7 @@
 | ✔️ | Fullscreen mode |
 | ✔️ | Transparent background / overlay effect |
 | ✔️ | System tray integration |
-| ✔️ | Global keyboard shortcut to show/hide |
+| ✔️ | Keyboard shortcuts |
 | ✔️ | Rich text editor |
 | ❌ | Changing shortcuts |
 
