@@ -225,7 +225,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
                     <div className="relative flex h-33">
                         {/* Text color picker */}
                         <div className={
-                            `bg-zinc-800 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 transition-[left]
+                            `bg-zinc-800 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 transition-[left] duration-300
                             ${textColorMenuShown ? "left-0 opacity-100" : "left-full opacity-0 pointer-events-none"}`
                         }>
                             {textColorPresets.map((preset) => (
@@ -242,7 +242,7 @@ export default function Note({ thisNote, textContent, notePos, noteSize, onColor
 
                         {/* Note color picker */}
                         <div className={
-                            `bg-zinc-800 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 transition-[left]
+                            `bg-zinc-800 absolute flex flex-wrap gap-2 w-18 h-33 p-3 mr-1 transition-[left] duration-300
                             ${textColorMenuShown ? "left-full opacity-0 pointer-events-none" : "left-0 opacity-100"}`
                         }>  
                             {colorPresets.map((preset) => (
