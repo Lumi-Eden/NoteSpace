@@ -50,7 +50,7 @@ Notes are stored locally in your OS app data directory (`notes.json`) rather tha
 - Notes can be dragged around by the handle at the top
 - You can change the color of notes using the settings cogwheel icon on each note 
 
-### Shorcuts
+### Shortcuts
 - Review shortcuts settings at any time (bottom left / tray icon -> Settings)
 - Show/hide window: <kbd>ctrl+alt+n</kbd>
 - Fullscreen: <kbd>ctrl+alt+f</kbd>
